@@ -28,7 +28,7 @@
 * 정산주기가 월 1회인 경우
 
 
-```
+```javascript
 var now = new Date();
 var transferAt = '';
 var transferYear = '';
