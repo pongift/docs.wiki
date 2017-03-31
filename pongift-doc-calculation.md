@@ -53,7 +53,7 @@ transferAt.setTime(transferAt.getTime() - STD.app.timeZone - (transferAt.getTime
 
 * 정산주기가 월 2회인 경우
 
-```
+```javascript
 var now = new Date();
 var transferAt = '';
 var transferYear = '';
@@ -79,7 +79,7 @@ transferAt.setTime(transferAt.getTime() - STD.app.timeZone - (transferAt.getTime
 
 ####5. 정산 기준액 계산법
 
-```
+```javascript
 function returnCalculationMoney (adjustment) {
    if (adjustment) {
        if (adjustment.service.type == vm.SERVICE.typeSupply) { // 상품공급사인 경우
@@ -108,7 +108,7 @@ function returnCalculationMoney (adjustment) {
 ```
 
 ####6. 입금(지급)액 계산법
-```
+```javascript
 function returnTransferMoney (adjustment) {
    if (adjustment) {
        if (adjustment.service.type == vm.SERVICE.typeSupply) { // 상품공급사인 경우
