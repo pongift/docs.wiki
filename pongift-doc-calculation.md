@@ -1,6 +1,6 @@
-#Pongift 정산 알고리즘 정리
+# Pongift 정산 알고리즘 정리
 
-####1. AppAdjustments Table field 정보
+#### 1. AppAdjustments Table field 정보
 * serviceId: 서비스 ID
 * calculationId: 정산 정보 ID
 * transferAt: 입금일
@@ -12,17 +12,17 @@
 * chargeMoney: 수수료
 * 정산기준액, VAT, 입금(지급)액은 위 값들을 가지고 계산한다
 
-####2. AppAdjustments Table 복합 unique field
+#### 2. AppAdjustments Table 복합 unique field
 * serviceId(서비스 ID), calculationId(정산 정보 ID), transferAt(입금일), vatType(VAT)
 * 위 네가지 field 값을 복합키로 관리된다
 
-####3. AppAdjustments Table 값이 변하는 경우
+#### 3. AppAdjustments Table 값이 변하는 경우
 * 정산기준이 판매인 상품공급사 서비스의 상품이 구매, 구매취소, 환불된 경우
 * 정산기준이 판매인 서비스에서 상품이 구매, 구매취소, 환불된 경우
 * 정산기준이 사용인 상품공급사 서비스의 상품이 사용된 경우
 * 정산기준이 사용인 서비스에서 판매된 상품이 사용된 경우
 
-####4. 입금일 계산 알고리즘
+#### 4. 입금일 계산 알고리즘
 * 현재 정산정보(AppCalculation)과 거래 시각(now)을 가지고 계산한다
 
 * 정산주기가 월 1회인 경우
@@ -77,7 +77,7 @@ if (now.getDate <= 15) { // 1~15일일 경우
 transferAt.setTime(transferAt.getTime() - STD.app.timeZone - (transferAt.getTimezoneOffset() * 60 * 1000));
 ```
 
-####5. 정산 기준액 계산법
+#### 5. 정산 기준액 계산법
 
 ```javascript
 function returnCalculationMoney (adjustment) {
@@ -107,7 +107,7 @@ function returnCalculationMoney (adjustment) {
 }
 ```
 
-####6. 입금(지급)액 계산법
+#### 6. 입금(지급)액 계산법
 ```javascript
 function returnTransferMoney (adjustment) {
    if (adjustment) {
