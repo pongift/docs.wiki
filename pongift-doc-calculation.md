@@ -1,4 +1,4 @@
-# Pongift 정산 알고리즘 정리
+# Pongift 정산 알고리즘
 
 #### 1. AppAdjustments Table field 정보
 * serviceId: 서비스 ID
